@@ -1,16 +1,107 @@
 # Mini Talent Compass
 
-Mini Talent Compass is an independent educational prototype built with SAP CAP, TypeScript, OData V4, SQLite and React. Coordinators can manage fictional student profiles, compare skills with course requirements and approve training seats.
+[![GitHub Actions](https://github.com/CuZn6666/mini-talent-compass/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CuZn6666/mini-talent-compass/actions/workflows/ci.yml) &nbsp; [Quick start](#quick-start) · [Architecture](#system-architecture) · [API examples](#odata-api-examples) · [中文技术指南](docs/TECHNICAL_GUIDE_CN.md)
 
-This project is not an official SAP product. It uses fictional data and makes no hiring decisions.
+Compare a student's skills with training requirements, review applications and allocate seats without overbooking. **Mini Talent Compass** is an independent educational prototype built with SAP CAP. It uses fictional data and is not an official SAP product.
 
-[中文技术指南](docs/TECHNICAL_GUIDE_CN.md) · [AI development log](docs/AI_DEVELOPMENT_LOG.md) · [Mobile screenshot](docs/screenshots/mobile.png)
+![SAP CAP 10](https://img.shields.io/badge/SAP_CAP-10-0064D9?style=flat-square)
+![Node.js 24](https://img.shields.io/badge/Node.js-24-28734D?style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square)
+![React 19](https://img.shields.io/badge/React-19-086C86?style=flat-square)
+![SQLite](https://img.shields.io/badge/SQLite-154F77?style=flat-square)
+![OData V4](https://img.shields.io/badge/OData-V4-0064D9?style=flat-square)
+![Ollama](https://img.shields.io/badge/Ollama-334155?style=flat-square)
+![Qwen3 1.7B](https://img.shields.io/badge/Qwen3-1.7B-6854A9?style=flat-square)
 
-![Dashboard with 24 students, 5 active programs, 18 enrollments and 6 pending approvals](docs/screenshots/dashboard.png)
+**45 passing tests** · **3 CDS entities** · **3 validated LLM tools** · [Verified CI run](https://github.com/CuZn6666/mini-talent-compass/actions/runs/49780230193)
 
-## Quick start
+## Key features
 
-Use **Node.js 24 LTS**, npm and Git. From a terminal with Node 24 active, run the following commands. The first install needs network access. The project uses the repository-local CAP CLI.
+- **Offline core.** Manage students, filter programs and compare skills in React without an internet connection after setup.
+- **Enrollment controls.** SAP CAP enforces state transitions, uniqueness and seat limits for every OData client.
+- **Verified integrations.** SAP Fiori Preview renders CDS annotations. Local Qwen3 selects read-only tools for the CLI.
+
+<details>
+<summary>Explore the application by task</summary>
+
+```mermaid
+flowchart TB
+  D["Dashboard"] --> S["Students"]
+  D --> P["Programs"]
+  D --> E["Enrollments"]
+  D --> A["Program Assistant"]
+  S --> H["Profile and history"]
+  P --> R["Requirements and seats"]
+  E --> B["Approve, reject or complete"]
+  A --> G["Matched and missing skills"]
+```
+
+</details>
+
+## Application Showcase
+
+<a href="docs/screenshots/dashboard.png"><img src="docs/screenshots/dashboard.png" width="100%" alt="Dashboard with 24 students, 5 active programs, 18 enrollments and 6 pending approvals"></a>
+
+**Dashboard** · Weekly enrollment trend, current decisions and recent applications from the seeded SQLite database.
+
+<details>
+<summary>Watch the 16-second workflow from student creation to approval and skill matching</summary>
+
+![Recorded React workflow for Lyra Meyer from profile creation to program recommendations](docs/screenshots/workflow.gif)
+
+</details>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/students.png"><img src="docs/screenshots/students.png" width="100%" alt="Python search results in the student directory"></a>
+      <br><strong>Student directory</strong> · Search for Python, then add, edit or delete a profile.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/student-detail.png"><img src="docs/screenshots/student-detail.png" width="100%" alt="Clara Voss with three skills and a pending Systems Programming request"></a>
+      <br><strong>Student profile</strong> · Review Clara’s skills and her pending enrollment.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/programs.png"><img src="docs/screenshots/programs.png" width="100%" alt="Six program cards with prerequisites, capacity and activity status"></a>
+      <br><strong>Program catalog</strong> · Compare prerequisites and remaining seats.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/enrollments.png"><img src="docs/screenshots/enrollments.png" width="100%" alt="Enrollment status and available actions"></a>
+      <br><strong>Approval queue</strong> · Approve, reject or complete eligible requests.
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="61%" valign="top">
+      <a href="docs/screenshots/recommendation.png"><img src="docs/screenshots/recommendation.png" width="100%" alt="Clara Voss with 67 percent skill coverage in AI Engineering"></a>
+      <br><strong>Program Assistant</strong> · See matched and missing skills for each active program.
+    </td>
+    <td width="39%" valign="top" rowspan="3">
+      <a href="docs/screenshots/mobile.png"><img src="docs/screenshots/mobile.png" width="100%" alt="Responsive dashboard with enrollment statistics and recent requests"></a>
+      <br><strong>Mobile dashboard</strong> · Review the same counts, trends and recent applications on a phone.
+    </td>
+  </tr>
+  <tr>
+    <td width="61%" valign="top">
+      <a href="docs/screenshots/fiori-preview.png"><img src="docs/screenshots/fiori-preview.png" width="100%" alt="SAP Fiori elements list report for 18 enrollments"></a>
+      <br><strong>SAP Fiori Preview</strong> · Browse the read-only enrollment list generated from CDS annotations.
+    </td>
+  </tr>
+  <tr>
+    <td width="61%" valign="top">
+      <a href="docs/screenshots/ollama-cli.png"><img src="docs/screenshots/ollama-cli.png" width="100%" alt="Live Qwen3 terminal session showing the CLI JSON for Full-Stack TypeScript"></a>
+      <br><strong>Local Qwen3</strong> · A TypeScript prerequisite lookup returns the matching CAP record.
+    </td>
+  </tr>
+</table>
+
+## Quick Start
+
+Use **Node.js 24 LTS**, npm and Git. The initial install needs network access. CAP runs locally without an API key or SAP account.
 
 ```sh
 git clone https://github.com/CuZn6666/mini-talent-compass.git
@@ -19,58 +110,54 @@ npm ci
 npm run dev:demo
 ```
 
-Open [the dashboard](http://localhost:5173/) once both servers are ready. The [CAP development page](http://localhost:4004/) links to [TalentService](http://localhost:4004/odata/v4/talent/) and its [OData V4 metadata](http://localhost:4004/odata/v4/talent/$metadata).
+Open the [dashboard](http://localhost:5173/) or [CAP index](http://localhost:4004/). Enroll **Maya Silva** in **AI Engineering**, approve the request and mark it complete. Occupied seats go from 2 to 3 and back to 2.
 
-Press Ctrl+C to stop the servers. Restart with `npm run dev:demo` for fresh in-memory SQLite data. The core app works offline after setup, including deterministic skill recommendations. Fiori Preview requires network access. The optional model CLI needs a local Ollama installation and a tool-capable model.
+**Stop and reset.** Press Ctrl+C, rerun `npm run dev:demo` and refresh the browser. The demo reloads 24 students, 6 programs and 18 enrollments into memory. The file database stays untouched.
 
-### Development commands
+<details>
+<summary>Persistent SQLite, individual servers and macOS shortcuts</summary>
 
-Run these commands from the repository root. Start only one server pair at a time. For persistent storage, run `npm run setup` once in a POSIX shell, then `npm run dev`. Setup repeats `npm ci` and creates the file database only if it is absent.
+Run these commands from the repository root. Stop the previous server pair before switching modes.
 
-| Command | Data and purpose |
+| Command | Purpose |
 | --- | --- |
-| `npm run setup` | Installs the lockfile with `npm ci`. Initializes `db.sqlite` only if the file is absent. |
-| `npm run dev:demo` | Runs CAP with fresh in-memory SQLite and Vite. Restart to reset the demo. |
-| `npm run dev` | Runs the same UI with persistent `db.sqlite`. Restart CAP after changing server code. |
-| `npm run db:init` | Explicitly redeploys the database from CDS and CSV. Back up any changes before redeploying. |
-| `npm run dev:api` / `npm run dev:web` | Runs just CAP or just Vite for separate terminals. |
+| `npm run setup` | In a POSIX shell, run `npm ci` and initialize `db.sqlite` only when absent. |
+| `npm run dev` | Start CAP and Vite with persistent SQLite. |
+| `npm run dev:api` / `npm run dev:web` | Run the API and frontend in separate terminals. |
+| `npm run db:init` | Redeploy from CDS and CSV. Back up the database first. This can replace local changes. |
 
-Use fictional data only on a trusted local machine. The [CAP server](srv/server.js) listens on `127.0.0.1` and has no real identity or role enforcement.
+The optional [macOS launcher](demo) checks `/private/tmp/mtc-node24/node_modules/.bin` before the current PATH. It requires Node 24 and installed dependencies. Use `./demo` to start, Ctrl+C to stop and `./demo reset` to start fresh. The standard npm commands above work without this temporary path.
 
-### Optional local launcher
+</details>
 
-On macOS, [the launcher](demo) provides shortcuts for an already installed workspace. `./demo` and `./demo reset` each start a new in-memory demo. Stop the previous instance with Ctrl+C first. The launcher checks an isolated Node 24 path under `/private/tmp` before the current PATH. The npm commands above work independently of that temporary directory.
+<details>
+<summary>Open SAP Fiori Preview</summary>
 
-### A repeatable demonstration
+With CAP running, open [Students](http://localhost:4004/$fiori-preview/TalentService/Students#preview-app), [Programs](http://localhost:4004/$fiori-preview/TalentService/Programs#preview-app) or [Enrollments](http://localhost:4004/$fiori-preview/TalentService/Enrollments#preview-app). Choose **Go**, select a row and inspect the object page.
 
-1. **Dashboard** shows four totals, a cumulative trend ending on the last recorded enrollment date, a status chart and recent requests. The initial data contains 24 students, six programs (five active) and 18 enrollments (six pending).
-2. In **Students**, add a student with a unique `example.com` email. Try `Python, C++, python`. Search for the student, edit the degree and click the name to inspect training history. Unreferenced profiles can be deleted.
-3. In **Programs**, filter by **Data & AI** and **Seats available**. Open **AI Engineering** to see two of eight seats filled.
-4. In **Enrollments**, submit **Maya Silva** for **AI Engineering**. Approve, then complete her application. Check the occupancy after each change. A different pending request can be rejected.
-5. In **Program Assistant**, select **Clara Voss** and click **Find programs**. Explain her 67% coverage for AI Engineering. Switch to **Enter skills** and try `Python, C++` for 33%.
+Chrome verification covered all three lists and object pages, student filtering, navigation into related enrollments and back, and successful metadata and batch requests. [CDS annotations](srv/annotations.cds) define the filter fields, columns and detail sections.
 
-## Architecture and technology
+</details>
 
-The project explores how much of a full-stack application can be expressed in CDS, and where a TypeScript handler adds value. Standard student and program operations use CAP's generic providers. The custom logic covers validation, registration, decisions and skill comparison.
+## System Architecture
+
+[React and TypeScript](app/frontend/src/App.tsx) use a [typed HTTP client](app/frontend/src/services/api.ts) through Vite's `/odata` proxy. Fiori Preview reads the same OData V4 service and its metadata. The CLI has no direct database access.
 
 ```mermaid
-flowchart LR
-  UI["React 19 · TypeScript · Vite 8"] -->|"/odata proxy"| API["TalentService · OData V4"]
-  F["Fiori Preview"] -->|"metadata and data"| API
-  CLI["Optional local CLI"] -->|"GET only"| API
-  CLI -->|"tool selection"| L["Local Ollama"]
-  API --> CRUD["CAP 10 generic providers"]
-  API --> H["TypeScript event handlers"]
-  CRUD --> DB[("@cap-js/sqlite 3 · SQLite")]
-  H --> DB
+flowchart TB
+  React["React + TypeScript"] -->|Vite proxy| API["TalentService · OData V4"]
+  Fiori["SAP Fiori Preview"] -->|Metadata and data| API
+  CLI["Optional CLI"] -->|GET only| API
+  CLI <-->|Tool selection| Model["Local Ollama"]
+  API --> Generic["CAP generic CRUD"]
+  API --> Rules["TypeScript handlers"]
+  Generic --> DB[("SQLite")]
+  Rules --> DB
 ```
 
-- [Domain model](db/schema.cds) and [seed data](db/data/) define the relational model.
-- [Service contract](srv/talent-service.cds), [handlers](srv/talent-service.ts) and [skill matching](srv/skills.ts) implement the CAP application.
-- [React pages](app/frontend/src/pages/) share [components](app/frontend/src/components/ui.tsx), [types](app/frontend/src/types/index.ts) and a [typed HTTP client](app/frontend/src/services/api.ts). The client follows OData next links, reports failed requests and refreshes the workspace after mutations.
-- [Vite](app/frontend/vite.config.mts) forwards relative `/odata` requests to CAP. The default upstream is `http://127.0.0.1:4004`. The test server overrides it through `CAP_URL`. No permissive CORS configuration is needed.
+## Data Model
 
-## Data model
+[CDS](db/schema.cds) defines three entities. Each enrollment links one student to one program and keeps its status and timestamp. A student can apply only once per program.
 
 ```mermaid
 erDiagram
@@ -87,6 +174,13 @@ erDiagram
     Timestamp createdAt
     Timestamp modifiedAt
   }
+  Enrollments {
+    UUID ID PK
+    UUID student_ID FK
+    UUID program_ID FK
+    String status
+    Timestamp enrolledAt
+  }
   Programs {
     UUID ID PK
     String title
@@ -97,47 +191,169 @@ erDiagram
     Date startDate
     Boolean active
   }
-  Enrollments {
-    UUID ID PK
-    UUID student_ID FK
-    UUID program_ID FK
-    String status
-    Timestamp enrolledAt
-  }
 ```
 
-The `cuid` aspect supplies each UUID key. `managed` adds creation and modification timestamps and user fields to students. CAP derives `student_ID` and `program_ID` from the managed to-one associations and their target keys. The reverse to-many associations use explicit `on` conditions. Each enrollment carries the relationship's own state and date. The pair of foreign keys is unique, including after rejection or completion.
+`cuid` supplies UUID keys and `managed` adds student audit fields. SQLite enforces both foreign keys and unique constraints on email and student–program pairs.
 
-Inspect the generated SQL and OData contract locally.
+![Seed data showing 6 pending, 7 approved, 3 completed and 2 rejected applications, with 7 of 37 active seats filled](docs/figures/business.svg)
+
+[Seed data](db/data/) · Enrollment history includes all six programs. Seat utilization covers the five active programs.
+
+## Business Logic and Request Lifecycle
+
+CAP provides generic CRUD for students and programs. The [enrollment projection](srv/talent-service.cds) is read-only. Four actions control its lifecycle.
+
+```mermaid
+stateDiagram-v2
+  direction LR
+  [*] --> PENDING : enrollStudent
+  PENDING --> APPROVED : approveEnrollment
+  PENDING --> REJECTED : rejectEnrollment
+  APPROVED --> COMPLETED : completeEnrollment
+```
+
+- **Apply.** Select an existing student and an active program. A full program can still accept applications.
+- **Approve.** Recheck activity and capacity. Only approved enrollments occupy seats. Completing a program releases a seat.
+- **Protect history.** Rejected and completed states are terminal. Records with enrollment history cannot be deleted. Capacity cannot drop below current occupancy.
+
+<details>
+<summary>Trace an approval from the React button to transaction commit</summary>
+
+```mermaid
+sequenceDiagram
+  participant UI as React
+  participant API as OData V4
+  participant CAP as SAP CAP
+  participant DB as SQLite
+  UI->>API: POST approveEnrollment
+  API->>CAP: Dispatch action
+  CAP->>DB: Check state, activity, seats
+  DB-->>CAP: Current records
+  alt Approval allowed
+    CAP->>DB: Update if still PENDING
+    opt Row updated
+      CAP->>DB: Recheck seats before commit
+    end
+    alt Stale state or over capacity
+      CAP->>DB: Roll back
+      CAP-->>API: Conflict
+      API-->>UI: HTTP 409
+    else Valid change
+      CAP->>DB: Commit
+      CAP-->>API: Approved record
+      API-->>UI: HTTP 200 + JSON
+      UI->>API: GET refreshed collections
+      API->>CAP: Read entities
+      CAP->>DB: Select current records
+      DB-->>CAP: Rows
+      CAP-->>API: Results
+      API-->>UI: OData JSON
+    end
+  else Request conflicts with rules
+    CAP-->>API: Reject before write
+    API-->>UI: HTTP 409
+  end
+```
+
+The [handlers](srv/talent-service.ts) normalize emails and skills, validate identifiers, and block nested and navigation writes. Each update checks the expected old status. Two approvals in one OData changeset can see the same last seat. The `before('commit')` check rolls back the entire changeset if the final count exceeds capacity. [HTTP tests](test/talent.test.cjs) cover this case and competing independent requests.
+
+</details>
+
+## Explainable Recommendation
+
+The [CAP function](srv/skills.ts) compares exact tags after trimming, lowercasing and deduplication. Clara Voss knows Python, C++ and SQL. Two of those skills match AI Engineering, giving **round(100 × 2 / 3) = 67%**.
+
+![Clara matches Python and SQL. The C++ and Python example has three matches at 33 percent.](docs/figures/recommendation.svg)
+
+No prerequisites gives 100%. Empty input against required skills gives 0%. Ties sort by title, then ID. Coverage ignores proficiency, synonyms, seats and enrollment history. It does not determine eligibility.
+
+<a id="optional-local-ollama-cli"></a>
+
+## Local LLM and Tool Calling
+
+Qwen3 selects a tool. The [router](tools/assistant.ts) accepts exactly one validated call. The [CLI](tools/ask.ts) prints CAP facts directly, discards generated prose and never sends results back to the model.
+
+```mermaid
+sequenceDiagram
+  actor User
+  participant CLI as TypeScript CLI
+  participant Model as Ollama / Qwen3
+  participant CAP as SAP CAP
+  User->>CLI: Natural language question
+  CLI->>Model: Question and tool schemas
+  Model-->>CLI: Structured tool call
+  CLI->>CLI: Zod validates arguments
+  CLI->>CAP: Read-only OData GET
+  CAP-->>CLI: Business data
+  CLI->>CLI: Zod validates results
+  CLI-->>User: JSON from CAP
+```
+
+| Read-only tool | Validated input | Result |
+| --- | --- | --- |
+| `getStudentProfile` | Empty object | Skill tags from the preselected fictional profile |
+| `searchPrograms` | Title or one required skill | Active program titles and requirements |
+| `recommendPrograms` | Skill array or `[]` for a selected profile | Scores, matched skills, gaps and explanations |
+
+<details>
+<summary>Reproduce the three real Qwen3 queries and compare their results</summary>
+
+Start CAP with `npm run dev:demo`. In another terminal, run a local [Ollama](https://ollama.com/) server on `127.0.0.1:11434`. Check `ollama list`. Start the server with `ollama serve` if needed. If the model is missing, `ollama pull qwen3:1.7b` downloads the [model](https://ollama.com/library/qwen3:1.7b) separately. Neither the runtime nor model weights are bundled.
+
+In a third POSIX terminal, leave `STUDENT_ID` unset until the last command.
 
 ```sh
-./node_modules/.bin/cds compile srv --to sql
-./node_modules/.bin/cds compile srv --to edmx --service TalentService
+export OLLAMA_MODEL=qwen3:1.7b
+npm run ask -- "Which programs require TypeScript?"
+npm run ask -- "Which programs match C++ and Python skills?"
+STUDENT_ID=10000000-0000-4000-8000-000000000001 npm run ask -- "What skills are missing for the AI Engineering program?"
 ```
 
-### Invariants and concurrency
+| Question | Observed tool arguments | Verified CAP result |
+| --- | --- | --- |
+| TypeScript | `searchPrograms({"requiredSkill":"TypeScript"})` | Full-Stack TypeScript |
+| C++ and Python | `recommendPrograms({"skills":["C++","Python"]})` | Three programs at 33%, two at 0% |
+| Clara's gaps | `recommendPrograms({"skills":[]})` | AI Engineering at 67%, missing machine learning |
 
-- First name, last name and email are required. Emails use a common unquoted address format, trimmed and lowercased before uniqueness checks. Program titles, categories and positive integer capacities are required. The service validates supplied UUIDs and checks skill list lengths after normalization.
-- References must exist. Deleting a student or program with any enrollment history returns HTTP 409. Database constraints protect email uniqueness, association integrity and unique enrollment pairs.
-- Enrollment projections are read-only. Direct, nested and navigation writes cannot be used to select a status. An active program may receive pending requests even if it is full.
-- Allowed transitions are `PENDING → APPROVED → COMPLETED` and `PENDING → REJECTED`. Approval rechecks program activity and capacity. Only approved enrollments occupy seats. Completion releases one. Capacity cannot be reduced below current occupancy.
-- CAP manages each request transaction. The state update includes the expected old status in its predicate. The SQLite adapter uses a one-connection pool for this instance. Two concurrent requests for the last seat are tested locally. Approvals in one OData changeset can see the same free seat. A final capacity check before commit rolls back the entire changeset if it would overbook a program. A multi-instance deployment would require database-specific locking or an atomic reservation design and further tests.
+The model initially treated two skills as one filter. Separate routing examples and disabling thinking corrected the tested queries. Each invocation is independent. Recommendations include every active program. The last query uses Clara's profile and the AI Engineering row.
 
-## OData examples
+Verified with Ollama 0.40.22 and Qwen3 1.7B Q4_K_M on an 8 GB M3 Mac. The optional `./demo ollama` launcher expects `~/mini-talent-compass-ollama/{runtime,home,tmp,models}`. It binds to loopback, disables cloud access and uses a 2,048-token context with one parallel request. Use `./demo ask "your question"` with this setup. Stop the foreground server with Ctrl+C.
 
-The service declares `@path: 'talent'`. CAP mounts it below the OData V4 protocol prefix. Run these examples in a separate terminal with a fresh demo server. Single quotes protect dollar signs from the shell.
+When Ollama is unavailable, the CLI reports a connection error. The [web assistant](http://localhost:5173/#assistant) continues to use CAP's offline function.
+
+</details>
+
+## OData API Examples
+
+Service root · [`/odata/v4/talent/`](http://localhost:4004/odata/v4/talent/) · [`$metadata`](http://localhost:4004/odata/v4/talent/$metadata)
+
+Actions use POST. The recommendation function is read-only and uses GET. Invalid input returns 400, missing references 404, forbidden writes 405 and business conflicts 409.
+
+<details>
+<summary>Read metadata, expand student and program names, and page through pending requests</summary>
+
+Run these examples from a POSIX terminal against a fresh demo. Single quotes preserve OData dollar signs.
 
 ```sh
 base=http://localhost:4004/odata/v4/talent
 curl -fsS "$base/"'$metadata'
-curl -fsS "$base/"'Enrollments?$filter=status%20eq%20%27PENDING%27&$select=ID,status,enrolledAt&$expand=student($select=firstName,lastName),program($select=title)&$orderby=enrolledAt%20desc,ID&$top=2&$skip=0&$count=true'
+curl -fsS -G "$base/Enrollments" \
+  --data-urlencode "\$filter=status eq 'PENDING'" \
+  --data-urlencode '$select=ID,status,enrolledAt' \
+  --data-urlencode '$expand=student($select=firstName,lastName),program($select=title)' \
+  --data-urlencode '$orderby=enrolledAt desc,ID' \
+  --data-urlencode '$top=2' --data-urlencode '$skip=0' --data-urlencode '$count=true'
 ```
 
-The second query selects two recent pending requests, expands both associations and reports the total of six before pagination. Change `$skip` to 2 for the next pair.
+The two newest requests appear first. The total count of six is calculated before pagination.
 
-### Generic CRUD
+</details>
+
+<details>
+<summary>Create, update, read and delete an unreferenced student</summary>
 
 ```sh
+base=http://localhost:4004/odata/v4/talent
 id=40000000-0000-4000-8000-000000000001
 curl -fsS "$base/Students" -H 'Content-Type: application/json' \
   -d '{"ID":"40000000-0000-4000-8000-000000000001","firstName":"Lyra","lastName":"Meyer","email":"lyra.meyer@example.com"}'
@@ -147,13 +363,15 @@ curl -fsS "$base/Students($id)"
 curl -fsS -i -X DELETE "$base/Students($id)"
 ```
 
-The example chooses a known UUID for convenient follow-up requests. Omitting `ID` on create lets CAP generate one. Successful creation returns 201 and deletion returns 204.
+</details>
 
-### Actions and functions
+<details>
+<summary>Call all four actions and compare profile and manual recommendations</summary>
 
-An OData **action** is invoked with POST and can change state. An OData **function** is read-only and uses GET. This service exposes unbound operations at the service root.
+Run once on fresh seed data. The actions submit Maya's application, approve and complete Nina's request, and reject Lea's request.
 
 ```sh
+base=http://localhost:4004/odata/v4/talent
 curl -fsS "$base/enrollStudent" -H 'Content-Type: application/json' \
   -d '{"studentID":"10000000-0000-4000-8000-000000000024","programID":"20000000-0000-4000-8000-000000000001"}'
 curl -fsS "$base/approveEnrollment" -H 'Content-Type: application/json' \
@@ -166,58 +384,18 @@ curl -fsS "$base/recommendPrograms(studentID=10000000-0000-4000-8000-00000000000
 curl -fsS "$base/recommendPrograms(studentID=null,skills='Python%2CC%2B%2B')"
 ```
 
-The first call creates a new pending request for Maya. The other actions use existing seed requests for Nina and Lea. Invalid input returns 400, missing references 404, forbidden enrollment writes 405 and business conflicts 409. The client reads `error.message` from the OData response.
+</details>
 
-### Why the assistant reports 67%
+## Testing and Quality Assurance
 
-The offline function splits comma-separated tags, trims and lowercases each one, removes duplicates and compares exact tokens. For each active program it returns `programID`, `title`, `matchedSkills`, `missingSkills`, `score` and `explanation`. Supply a student ID or a skill string, with the unused argument set to `null`.
+![45 of 45 tests passed. 31 CAP integration tests, 5 AI tool contract tests and 9 Playwright end-to-end tests.](docs/figures/tests.svg)
 
-`score = round(100 × matched required tags / distinct required tags)`
+[CAP tests](test/talent.test.cjs) use real HTTP and isolated in-memory SQLite. [Tool tests](test/assistant.test.cjs) simulate model selection and query CAP. [Playwright](test/ui.spec.ts) exercises desktop and mobile workflows, including failure recovery. The live Qwen3 and Fiori checks were separate from CI.
 
-Clara has Python, C++ and SQL. AI Engineering requires Python, machine learning and SQL. Two tags match and one is missing. No prerequisites gives 100%, while empty input gives 0% for programs with requirements. Results include all active programs, sorted by score, English title and ID. Skill coverage ignores skill level, synonyms, enrollment history and seat availability. It never ranks people or determines eligibility.
+<details>
+<summary>Run checks, build and test the compiled app</summary>
 
-## Optional integrations
-
-**Fiori Preview.** Open [Students](http://localhost:4004/$fiori-preview/TalentService/Students#preview-app), [Programs](http://localhost:4004/$fiori-preview/TalentService/Programs#preview-app) or [Enrollments](http://localhost:4004/$fiori-preview/TalentService/Enrollments#preview-app) from the development server. [CDS annotations](srv/annotations.cds) describe columns, filters and object details in metadata. The preview requires network access to `sapui5.hana.ondemand.com`. The [sandbox configuration](app/appconfig/fioriSandboxConfig.json) keeps the default SAP shell settings.
-
-In local Chrome, SAPUI5 1.145.0 rendered all three lists (24 students, 6 programs, 18 enrollments), filter fields and object pages. Selecting a last name narrowed the student list to one record. Student and program details opened related enrollments, and Back returned to the lists. Metadata and batch requests succeeded. Chrome still logged an unload policy violation and two synchronous renderer errors in the preview shell. They did not prevent these operations.
-
-### Optional local Ollama CLI
-
-The React **Program Assistant** always runs the offline CAP comparison. The separate [CLI](tools/ask.ts) uses [Ollama tool calling](https://docs.ollama.com/capabilities/tool-calling) to select one lookup. No API key is needed.
-
-Local verification used [Ollama 0.40.22](https://github.com/ollama/ollama/releases/tag/v0.40.22) and [Qwen3 1.7B](https://ollama.com/library/qwen3:1.7b) (Q4_K_M, model ID `8f68893c685c`). The runtime and model weights are excluded from this repository.
-
-1. Start the core app with `npm run dev:demo`.
-2. Run a local Ollama server on `127.0.0.1:11434` with `qwen3:1.7b` available. Check with `ollama list`. If needed, `ollama pull qwen3:1.7b` downloads about 1.4 GB.
-3. In a separate POSIX terminal at the project root, run the following commands. Leave `STUDENT_ID` unset for the first two questions. The last query uses fictional Clara Voss.
-
-```sh
-export OLLAMA_MODEL=qwen3:1.7b
-npm run ask -- "Which programs require TypeScript?"
-npm run ask -- "Which programs match C++ and Python skills?"
-STUDENT_ID=10000000-0000-4000-8000-000000000001 npm run ask -- "What skills are missing for the AI Engineering program?"
-```
-
-The optional `./demo ollama` shortcut expects an isolated runtime, home, temporary directory and models under `~/mini-talent-compass-ollama`. It runs in the foreground on loopback with cloud access disabled, one parallel request and a 2,048-token context. Use `./demo ask "your question"` with that setup. Press Ctrl+C in each foreground server terminal to stop it.
-
-**Verified on an M3 with 8 GB of memory.** Real model calls passed [Zod validation](tools/assistant.ts) and triggered read-only CAP requests. The CLI prints CAP facts and discards generated prose. The three commands also passed after unloading and reloading the model.
-
-| Question | Observed tool arguments | Verified CAP result |
-| --- | --- | --- |
-| TypeScript requirement | `searchPrograms({"requiredSkill":"TypeScript"})` | Full-Stack TypeScript |
-| C++ and Python | `recommendPrograms({"skills":["C++","Python"]})` | AI Engineering, Data Analytics and Systems Programming each scored 33%. The other two active programs scored 0%. |
-| AI Engineering gaps | `recommendPrograms({"skills":[]})` | Clara matched Python and SQL. The AI Engineering row showed 67% coverage and missing machine learning. |
-
-Recommendations include all active programs. Read the named program's row for a specific gap. CLI invocations do not share question history. An empty skills array uses the configured profile. Only the fact that a profile is selected goes to the model. The CLI rejects UUIDs in questions and keeps profile IDs and CAP results out of prompts. Use fictional input only.
-
-Ollama reported a 2,048-token context and about 1.2–1.5 GB loaded across local runs. The `ollama ps` figure measures the loaded model. Peak system memory was not measured. Startup and first inference can take longer. The small model initially combined two skills into one filter. Separate examples and disabling thinking corrected the tested queries. Other phrasings can still select a wrong tool or argument. Invalid calls are rejected.
-
-**Offline fallback.** With Ollama stopped, the CLI exits with a connection message. Open [Program Assistant](http://localhost:5173/#assistant) with CAP running to compare profiles or manual skills. This path was verified in Chrome without Ollama.
-
-## Tests and builds
-
-For the browser suite, run `npx playwright install chromium` once or use installed Chrome with `PLAYWRIGHT_CHROME_CHANNEL=chrome npm run test:ui`. On the configured Mac, `./demo check` runs all the steps below with Chrome.
+[GitHub Actions](.github/workflows/ci.yml) uses Node 24. Install Chromium once with `npx playwright install chromium`, or use installed Chrome via `PLAYWRIGHT_CHROME_CHANNEL=chrome npm run test:ui` for the browser step.
 
 ```sh
 npm run typecheck
@@ -229,14 +407,20 @@ npm run build
 npm run test:built
 ```
 
-- [CAP tests](test/talent.test.cjs) use `cds.test` with real HTTP, a random port and isolated in-memory SQLite. [Tool tests](test/assistant.test.cjs) cover schema validation and read-only routing.
-- [Playwright](test/ui.spec.ts) starts isolated servers on 4010 and 5175. It exercises CRUD, search, program filters, enrollment transitions, recommendations, mobile navigation and error recovery.
-- `npm run build:api` compiles CDS metadata and TypeScript to `gen/srv`. `npm run build:web` produces `app/frontend/dist`. The full build also copies the frontend into `gen/srv/app` for same-origin serving.
-- `npm run test:built` checks the combined build on port 4028. `npm run start:built` serves the compiled demo at [localhost:4004](http://localhost:4004/) with in-memory data. Stop development servers first. This local preview uses the installed dependencies and development authentication defaults.
-- [GitHub Actions](.github/workflows/ci.yml) runs the checks on Node 24. See [workflow runs](https://github.com/CuZn6666/mini-talent-compass/actions/workflows/ci.yml) for the latest results.
+On the configured Mac, `./demo check` runs the suite with Chrome. The build combines CAP metadata, compiled JavaScript and Vite assets in `gen/srv`. Stop the development servers, then run `npm run start:built` to serve the compiled demo at [localhost:4004](http://localhost:4004/) with in-memory data.
 
-## Boundaries and next steps
+</details>
 
-The small workspace is loaded into the browser for local filtering. As the dataset grows, move filtering and aggregates to server-side queries, introduce a normalized skill catalog and paginate visible results. For shared or production use, add authentication, coordinator roles, audit history, retention controls, a production database and concurrency tests against that database. Never put personal data in skill query strings or logs.
+## Security and Known Limitations
 
-On December 16, 2026, `npm audit --omit=dev` reported no findings. The full audit reported three high-severity entries involving `@sap/cds-dk@10.2.1` and its bundled `tar@7.5.22` and `ws@8.22.1`. The npm dry run found no compatible update. Recheck for a patched CAP development kit before distributing tooling. Keep the demo local and avoid processing untrusted archives.
+| Boundary | Current behavior |
+| --- | --- |
+| Access | [Localhost only](srv/server.js), without production authentication or authorization. Use fictional data. |
+| Concurrency | SQLite tests cover a single instance with one connection. Multiple instances would need database-specific locking or atomic reservations. |
+| AI privacy | Only the CLI uses profile IDs for CAP requests. UUIDs in questions are rejected. The model sees questions and tool definitions. Avoid personal input. Small models can misroute unfamiliar queries. |
+| Fiori | SAPUI5 loads from `sapui5.hana.ondemand.com`. Chrome logged an unload policy violation and two synchronous renderer errors. These did not block the verified workflows. |
+| Dependencies | The 2026-12-16 audit found zero production alerts and **three unresolved high-severity development findings** in `@sap/cds-dk@10.2.1` and bundled `tar` and `ws`. No compatible automatic fix was available. |
+
+## Technical Documentation
+
+[中文技术指南](docs/TECHNICAL_GUIDE_CN.md) · [AI development log](docs/AI_DEVELOPMENT_LOG.md) · [Service contract](srv/talent-service.cds) · [Domain model](db/schema.cds) · [CI runs](https://github.com/CuZn6666/mini-talent-compass/actions)

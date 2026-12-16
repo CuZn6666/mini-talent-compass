@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="196" viewBox="0 0 860 196" role="img" aria-labelledby="title description">
+  <title id="title">45 of 45 automated tests passed</title>
+  <desc id="description">All 31 CAP backend tests, 5 AI tool contract tests and 9 Playwright E2E tests passed. The pass rate is 100%. This chart does not measure source-code coverage.</desc>
+  <rect x="0.5" y="0.5" width="859" height="195" rx="14" fill="#ffffff" stroke="#d6e2ed"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="26" y="42" font-size="22" font-weight="700" fill="#102f4b" text-anchor="start">Automated test results</text>
+    <circle cx="669" cy="35" r="10" fill="#007968"/>
+    <path d="M665 35 l3 3 6 -7" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="833" y="42" font-size="18" font-weight="700" fill="#007968" text-anchor="end">45 of 45 passed</text>
+    <rect x="26" y="64" width="556.62" height="22" rx="0" fill="#0969c2"/>
+    <circle cx="32" cy="117" r="6" fill="#0969c2"/>
+    <text x="50" y="123" font-size="20" font-weight="700" fill="#102f4b" text-anchor="start">31</text>
+    <text x="85" y="123" font-size="17" font-weight="400" fill="#102f4b" text-anchor="start">CAP backend</text>
+    <rect x="582.62" y="64" width="89.78" height="22" rx="0" fill="#007968"/>
+    <circle cx="314" cy="117" r="6" fill="#007968"/>
+    <text x="332" y="123" font-size="20" font-weight="700" fill="#102f4b" text-anchor="start">5</text>
+    <text x="356" y="123" font-size="17" font-weight="400" fill="#102f4b" text-anchor="start">AI tool contracts</text>
+    <rect x="672.4" y="64" width="161.6" height="22" rx="0" fill="#6f51af"/>
+    <circle cx="587" cy="117" r="6" fill="#6f51af"/>
+    <text x="605" y="123" font-size="20" font-weight="700" fill="#102f4b" text-anchor="start">9</text>
+    <text x="629" y="123" font-size="17" font-weight="400" fill="#102f4b" text-anchor="start">Playwright E2E</text>
+    <path d="M26 146 L834 146" stroke="#d6e2ed"/>
+    <text x="26" y="175" font-size="16" font-weight="700" fill="#007968" text-anchor="start">100% test pass rate</text>
+    <text x="210" y="175" font-size="15" font-weight="400" fill="#425c73" text-anchor="start">Source-code coverage is a separate metric.</text>
+  </g>
+</svg>

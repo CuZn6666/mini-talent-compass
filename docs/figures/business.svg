@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="262" viewBox="0 0 860 262" role="img" aria-labelledby="title description">
+  <title id="title">Seed enrollments and seat utilization</title>
+  <desc id="description">Approved 7, Pending 6, Completed 3, Rejected 2. Only approved enrollments occupy seats. Active programs: Cloud Foundations 2 of 6, AI Engineering 2 of 8, Systems Programming 1 of 5, Data Analytics 1 of 8, Full-Stack TypeScript 1 of 10.</desc>
+  <rect x="0.5" y="0.5" width="859" height="261" rx="14" fill="#ffffff" stroke="#d6e2ed"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="26" y="39" font-size="21" font-weight="700" fill="#102f4b" text-anchor="start">Enrollment status</text>
+    <path d="M350 24 L350 240" stroke="#d6e2ed"/>
+    <path d="M102.00 75.00 A59 59 0 0 1 139.92 179.20" fill="none" stroke="#0969c2" stroke-width="17"/>
+    <circle cx="193" cy="82" r="5.6" fill="#0969c2"/>
+    <text x="207" y="87" font-size="15" font-weight="400" fill="#102f4b" text-anchor="start">Approved</text>
+    <text x="322" y="87" font-size="16" font-weight="700" fill="#102f4b" text-anchor="end">7</text>
+    <path d="M139.92 179.20 A59 59 0 0 1 43.90 144.25" fill="none" stroke="#be6800" stroke-width="17"/>
+    <circle cx="193" cy="116" r="5.6" fill="#be6800"/>
+    <text x="207" y="121" font-size="15" font-weight="400" fill="#102f4b" text-anchor="start">Pending</text>
+    <text x="322" y="121" font-size="16" font-weight="700" fill="#102f4b" text-anchor="end">6</text>
+    <path d="M43.90 144.25 A59 59 0 0 1 64.08 88.80" fill="none" stroke="#007968" stroke-width="17"/>
+    <circle cx="193" cy="150" r="5.6" fill="#007968"/>
+    <text x="207" y="155" font-size="15" font-weight="400" fill="#102f4b" text-anchor="start">Completed</text>
+    <text x="322" y="155" font-size="16" font-weight="700" fill="#102f4b" text-anchor="end">3</text>
+    <path d="M64.08 88.80 A59 59 0 0 1 102.00 75.00" fill="none" stroke="#bc3c58" stroke-width="17"/>
+    <circle cx="193" cy="184" r="5.6" fill="#bc3c58"/>
+    <text x="207" y="189" font-size="15" font-weight="400" fill="#102f4b" text-anchor="start">Rejected</text>
+    <text x="322" y="189" font-size="16" font-weight="700" fill="#102f4b" text-anchor="end">2</text>
+    <text x="102" y="138" font-size="32" font-weight="700" fill="#102f4b" text-anchor="middle">18</text>
+    <text x="102" y="157" font-size="14" font-weight="400" fill="#425c73" text-anchor="middle">records</text>
+    <text x="26" y="235" font-size="15" font-weight="400" fill="#425c73" text-anchor="start">All 6 programs in the seed data</text>
+    <text x="377" y="39" font-size="21" font-weight="700" fill="#102f4b" text-anchor="start">Seats in active programs</text>
+    <text x="833" y="38" font-size="16" font-weight="700" fill="#0969c2" text-anchor="end">7 of 37 filled</text>
+    <text x="377" y="75" font-size="16" font-weight="400" fill="#102f4b" text-anchor="start">Cloud Foundations</text>
+    <circle cx="595" cy="70" r="5.3" fill="#0969c2" stroke="#0969c2" stroke-width="1.5"/>
+    <circle cx="612" cy="70" r="5.3" fill="#0969c2" stroke="#0969c2" stroke-width="1.5"/>
+    <circle cx="629" cy="70" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="646" cy="70" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="663" cy="70" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="680" cy="70" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <text x="832" y="75" font-size="16" font-weight="700" fill="#102f4b" text-anchor="end">2 / 6</text>
+    <text x="377" y="106" font-size="16" font-weight="400" fill="#102f4b" text-anchor="start">AI Engineering</text>
+    <circle cx="595" cy="101" r="5.3" fill="#0969c2" stroke="#0969c2" stroke-width="1.5"/>
+    <circle cx="612" cy="101" r="5.3" fill="#0969c2" stroke="#0969c2" stroke-width="1.5"/>
+    <circle cx="629" cy="101" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="646" cy="101" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="663" cy="101" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="680" cy="101" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="697" cy="101" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="714" cy="101" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <text x="832" y="106" font-size="16" font-weight="700" fill="#102f4b" text-anchor="end">2 / 8</text>
+    <text x="377" y="137" font-size="16" font-weight="400" fill="#102f4b" text-anchor="start">Systems Programming</text>
+    <circle cx="595" cy="132" r="5.3" fill="#0969c2" stroke="#0969c2" stroke-width="1.5"/>
+    <circle cx="612" cy="132" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="629" cy="132" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="646" cy="132" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="663" cy="132" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <text x="832" y="137" font-size="16" font-weight="700" fill="#102f4b" text-anchor="end">1 / 5</text>
+    <text x="377" y="168" font-size="16" font-weight="400" fill="#102f4b" text-anchor="start">Data Analytics</text>
+    <circle cx="595" cy="163" r="5.3" fill="#0969c2" stroke="#0969c2" stroke-width="1.5"/>
+    <circle cx="612" cy="163" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="629" cy="163" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="646" cy="163" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="663" cy="163" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="680" cy="163" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="697" cy="163" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="714" cy="163" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <text x="832" y="168" font-size="16" font-weight="700" fill="#102f4b" text-anchor="end">1 / 8</text>
+    <text x="377" y="199" font-size="16" font-weight="400" fill="#102f4b" text-anchor="start">Full-Stack TypeScript</text>
+    <circle cx="595" cy="194" r="5.3" fill="#0969c2" stroke="#0969c2" stroke-width="1.5"/>
+    <circle cx="612" cy="194" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="629" cy="194" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="646" cy="194" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="663" cy="194" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="680" cy="194" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="697" cy="194" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="714" cy="194" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="731" cy="194" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <circle cx="748" cy="194" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <text x="832" y="199" font-size="16" font-weight="700" fill="#102f4b" text-anchor="end">1 / 10</text>
+    <circle cx="383" cy="230" r="5.3" fill="#0969c2" stroke="#0969c2" stroke-width="1.5"/>
+    <text x="397" y="235" font-size="15" font-weight="400" fill="#425c73" text-anchor="start">7 approved</text>
+    <circle cx="508" cy="230" r="5.3" fill="white" stroke="#93abc2" stroke-width="1.5"/>
+    <text x="522" y="235" font-size="15" font-weight="400" fill="#425c73" text-anchor="start">30 open</text>
+  </g>
+</svg>
