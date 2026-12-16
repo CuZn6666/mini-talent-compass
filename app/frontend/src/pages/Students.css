@@ -1,0 +1,111 @@
+.student-search {
+  position: relative;
+  width: min(100%, 340px);
+}
+
+.student-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  color: #64748b;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.student-search input {
+  width: 100%;
+  padding-left: 37px;
+}
+
+.student-list td,
+.student-profile {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.student-name {
+  font: inherit;
+  font-weight: 600;
+  color: #1557b7;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.student-name:hover,
+.student-name:focus-visible {
+  color: #1959cb;
+  text-decoration: underline;
+}
+
+.student-secondary {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.88em;
+}
+
+.student-list .student-controls {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.student-controls button + button {
+  margin-left: 5px;
+}
+
+.student-controls button:last-child:hover {
+  color: #b42318;
+  background: #fff1f0;
+}
+
+.student-profile p {
+  margin: 0 0 12px;
+}
+
+.student-profile h3 {
+  margin: 24px 0 12px;
+  font-size: 1rem;
+}
+
+.student-profile ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.student-profile li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid #e6ebf2;
+}
+
+@media (max-width: 1000px) {
+  .student-list .student-education {
+    display: none;
+  }
+}
+
+@media (max-width: 660px) {
+  .student-list .student-skills {
+    display: none;
+  }
+  .student-list table {
+    min-width: 0;
+  }
+  .student-list .person > div {
+    min-width: 0;
+  }
+  .student-list th,
+  .student-list td {
+    padding-inline: 10px;
+  }
+  .student-list .toolbar {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,25 @@
+ID;firstName;lastName;email;university;degree;skills
+10000000-0000-4000-8000-000000000001;Clara;Voss;clara.voss@example.com;Heidelberg University;BSc Computer Science;python, c++, sql
+10000000-0000-4000-8000-000000000002;Noah;Keller;noah.keller@example.com;University of Mannheim;MSc Data Science;python, sql, statistics
+10000000-0000-4000-8000-000000000003;Amina;Darzi;amina.darzi@example.com;University of Stuttgart;BSc Software Engineering;typescript, react, node.js
+10000000-0000-4000-8000-000000000004;Felix;Winter;felix.winter@example.com;TU Darmstadt;BSc Computer Science;linux, docker, git
+10000000-0000-4000-8000-000000000005;Mira;Tan;mira.tan@example.com;University of Freiburg;MSc Computer Science;python, machine learning, sql
+10000000-0000-4000-8000-000000000006;Leon;Vogel;leon.vogel@example.com;Karlsruhe Institute of Technology;BSc Informatics;c++, algorithms, git
+10000000-0000-4000-8000-000000000007;Emilia;Novak;emilia.novak@example.com;University of Mannheim;BSc Business Informatics;sql, statistics, excel
+10000000-0000-4000-8000-000000000008;Theo;Berg;theo.berg@example.com;Heidelberg University;BSc Mathematics;python, statistics, algorithms
+10000000-0000-4000-8000-000000000009;Riya;Mehra;riya.mehra@example.com;Technical University of Munich;MSc Informatics;java, git, docker
+10000000-0000-4000-8000-000000000010;Jonas;Heller;jonas.heller@example.com;University of Stuttgart;BSc Software Engineering;javascript, typescript, react
+10000000-0000-4000-8000-000000000011;Nina;Monteiro;nina.monteiro@example.com;TU Darmstadt;MSc Computer Science;python, linux, machine learning
+10000000-0000-4000-8000-000000000012;Karim;Fadel;karim.fadel@example.com;Heidelberg University;BSc Physics;python, c++, linux
+10000000-0000-4000-8000-000000000013;Liv;Andersen;liv.andersen@example.com;University of Freiburg;BSc Computer Science;figma, prototyping, user research
+10000000-0000-4000-8000-000000000014;Hugo;Costa;hugo.costa@example.com;University of Mannheim;MSc Business Informatics;sql, python, data visualization
+10000000-0000-4000-8000-000000000015;Sofia;Marin;sofia.marin@example.com;University of Tübingen;MSc Machine Learning;python, machine learning, statistics
+10000000-0000-4000-8000-000000000016;David;Park;david.park@example.com;Karlsruhe Institute of Technology;BSc Informatics;c++, git, linux
+10000000-0000-4000-8000-000000000017;Lea;Moreau;lea.moreau@example.com;Technical University of Munich;BSc Informatics;typescript, node.js, git
+10000000-0000-4000-8000-000000000018;Yara;Nouri;yara.nouri@example.com;Heidelberg University;MSc Scientific Computing;python, c++, algorithms
+10000000-0000-4000-8000-000000000019;Ben;Adler;ben.adler@example.com;University of Stuttgart;BSc Computer Science;java, javascript, react
+10000000-0000-4000-8000-000000000020;Lina;Ito;lina.ito@example.com;University of Freiburg;BSc Cognitive Science;python, statistics, user research
+10000000-0000-4000-8000-000000000021;Oscar;Lenz;oscar.lenz@example.com;TU Darmstadt;BSc Computer Science;linux, git, networking
+10000000-0000-4000-8000-000000000022;Zoe;Mensah;zoe.mensah@example.com;University of Tübingen;BSc Computer Science;typescript, sql, node.js
+10000000-0000-4000-8000-000000000023;Elias;Franke;elias.franke@example.com;University of Mannheim;BSc Business Informatics;sql, java, git
+10000000-0000-4000-8000-000000000024;Maya;Silva;maya.silva@example.com;Heidelberg University;BSc Computer Science;python, c++, typescript

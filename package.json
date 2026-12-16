@@ -1,0 +1,83 @@
+{
+  "name": "mini-talent-compass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An independent CAP training program and enrollment demo.",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "setup": "npm ci && (test -f db.sqlite || npm run db:init)",
+    "db:init": "cds deploy --to sqlite:db.sqlite",
+    "dev:api": "cds serve",
+    "start": "cds serve",
+    "build:api": "cds build --production && tsc -p tsconfig.json && node tools/prepare-build.mjs",
+    "typecheck": "tsc -p tsconfig.check.json && tsc -p app/frontend --noEmit",
+    "test:api": "CDS_TEST_SILENT=y node --import tsx --test test/*.test.cjs",
+    "test": "npm run test:api",
+    "dev": "concurrently --kill-others --names cap,vite \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:web": "vite app/frontend",
+    "test:ui": "playwright test",
+    "build:web": "vite build app/frontend",
+    "build": "npm run build:api && npm run build:web && node -e \"require('node:fs').cpSync('app/frontend/dist', 'gen/srv/app', {recursive:true})\"",
+    "ask": "node --env-file-if-exists=.env --import tsx tools/ask.ts",
+    "dev:demo": "concurrently --kill-others --names cap,vite \"npm run dev:api -- --in-memory\" \"npm run dev:web\"",
+    "start:built": "cd gen/srv && cds-serve --in-memory",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:all": "npm test && npm run test:ui",
+    "test:built": "node tools/smoke-build.mjs"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db.sqlite"
+        }
+      }
+    },
+    "features": {
+      "assert_integrity": "db"
+    },
+    "runtime": {
+      "put_as_upsert": false
+    },
+    "server": {
+      "cors": false
+    }
+  },
+  "dependencies": {
+    "@cap-js/sqlite": "^3.1.3",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@sap/cds": "^10.2.2",
+    "express": "^5.3.0",
+    "lucide-react": "^1.92.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1.0.2",
+    "@cap-js/cds-types": "^0.20.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@sap/cds-dk": "^10.2.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "picomatch": "^4.0.7",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
+    "zod": "^4.6.7"
+  }
+}

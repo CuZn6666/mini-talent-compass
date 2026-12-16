@@ -1,0 +1,7 @@
+ID;title;description;category;requiredSkills;capacity;startDate;active
+20000000-0000-4000-8000-000000000001;AI Engineering;Build and evaluate a prediction pipeline using a small tabular dataset.;Data & AI;python, machine learning, sql;8;2027-03-08;true
+20000000-0000-4000-8000-000000000002;Cloud Foundations;Package a service in a container and deploy it to a local environment.;Cloud;linux, docker, git;6;2027-02-15;true
+20000000-0000-4000-8000-000000000003;Full-Stack TypeScript;Connect a React interface to a typed Node.js API and test the complete workflow.;Engineering;typescript, react, node.js;10;2027-03-22;true
+20000000-0000-4000-8000-000000000004;Data Analytics;Use SQL and Python to turn raw event records into an evidence-based report.;Data & AI;python, sql, statistics;8;2027-02-01;true
+20000000-0000-4000-8000-000000000005;Systems Programming;Implement and benchmark memory-efficient algorithms in modern C++.;Engineering;c++, algorithms, git;5;2027-04-12;true
+20000000-0000-4000-8000-000000000006;User Experience Design;Turn interview notes into a prototype and conduct a usability study.;Design;figma, prototyping, user research;6;2026-12-01;false

@@ -1,0 +1,65 @@
+.enrollment-filter select {
+  width: auto;
+  min-width: 150px;
+}
+
+.enrollment-table .person {
+  font-weight: 600;
+}
+
+.enrollment-date {
+  white-space: nowrap;
+}
+
+.enrollment-table .enrollment-actions {
+  text-align: right;
+  width: 1%;
+}
+
+.enrollment-actions .error {
+  min-width: 145px;
+  max-width: 220px;
+  white-space: normal;
+  margin: 8px 0 0 auto;
+}
+
+.decision-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 890px) {
+  .enrollment-table.editable .enrollment-date {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .enrollment-table .enrollment-date {
+    display: none;
+  }
+
+  .enrollment-table:not(.editable) {
+    min-width: 0;
+  }
+
+  .enrollment-table th,
+  .enrollment-table td {
+    white-space: normal;
+    padding-inline: 10px;
+  }
+
+  .enrollment-table.editable {
+    min-width: 550px;
+  }
+
+  .enrollment-table:not(.editable) td:first-child .person > :first-child {
+    display: none;
+  }
+
+  .decision-buttons {
+    flex-direction: column;
+  }
+}
